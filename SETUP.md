@@ -11,14 +11,12 @@ are not in this release and their routes have been removed.
 
 | Requirement | Why | State |
 | --- | --- | --- |
-| `[sign].fee_asset` in `petal.toml` | Bloom must know which asset the declared fee is in | bloom#276, unreleased |
-| reusable approval replacement and signing outcome handling | repeated trades and uncertain signing retries must recover correctly | [landed signing recovery](https://github.com/bloom-directory/bloom/pull/329); release availability must be checked |
+| `pumpfun.*` fee-asset rows in Bloom enrollment (`FEE_BEARING_OPERATION_CLASSES`) | Bloom must enroll `pumpfun.{buy,sell,close_token_account,launch}` with `solana/native` so Broker accepts declared Solana fees | Pending in [Bloom PR 580](https://github.com/bloom-directory/bloom/pull/580) (builds on `crates/bloom/src/triad_enrollment.rs` from [Bloom PR 441](https://github.com/bloom-directory/bloom/pull/441)) |
+| reusable approval replacement and signing outcome handling | repeated trades and uncertain signing retries must recover correctly | [landed signing recovery](https://github.com/bloom-directory/bloom/pull/329) |
 | review transport to the ceremony | otherwise the owner sees declared totals but not the app's trade description | see "What the owner sees" |
 
-Bloom v0.3.0 refuses to install this package: it does not recognize
-`[sign].fee_asset`. Record the first Bloom release containing it here when it
-ships. Release installs also need this package in Bloom's signed release
-catalog; until then it runs only on a developer Triad.
+Release installs need this package in Bloom's signed release catalog; until then
+it runs only on a developer Triad.
 
 This package does **not** need bloom#302 (bounded session keys) or bloom#304
 (Exact signing with a Petal's own session key). Both belong to the delegated
@@ -170,7 +168,7 @@ owner between building and landing, and the program pays what the curve now
 asks, up to that ceiling; past it the trade fails rather than pay more, which
 is what both failed simulations in that run showed at the 2% default.
 A wider `slippagePct` buys the same tokens and risks more SOL, which is why it
-is capped at 10.
+is capped at 5.
 
 That is why the maximum spend is the figure the review states first and totals
 at the end: it is what can change after the owner has read it.

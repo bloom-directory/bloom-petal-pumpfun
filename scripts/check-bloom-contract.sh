@@ -6,9 +6,9 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-# bloom#276 (`[sign].fee_asset`) on top of bloom#328 (explicit wallet/index
-# routes). Move to master once #276 lands.
-BLOOM_CONTRACT_REV="d033f2b17cbe21ff8e38716fcaecbe7540ce52c1"
+# Bloom master with explicit [wallet]/[index] Petal routes.
+# Keep this rev equal to .github/workflows/ci.yml.
+BLOOM_CONTRACT_REV="f1cbd8fdf270d43a2249483c46e06501c4785b56"
 BLOOM_ROOT="${BLOOM_ROOT:?set BLOOM_ROOT to a checkout of bloom-directory/bloom at $BLOOM_CONTRACT_REV}"
 
 actual_rev="$(git -C "$BLOOM_ROOT" rev-parse HEAD)"
