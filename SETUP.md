@@ -11,7 +11,7 @@ are not in this release and their routes have been removed.
 
 | Requirement | Why | State |
 | --- | --- | --- |
-| `pumpfun.*` fee-asset rows in Bloom enrollment (`FEE_BEARING_OPERATION_CLASSES`) | Bloom must enroll `pumpfun.{buy,sell,close_token_account,launch}` with `solana/native` so Broker accepts declared Solana fees | Bloom enrollment table (`crates/bloom/src/triad_enrollment.rs`, introduced by https://github.com/bloom-directory/bloom/pull/441) |
+| `pumpfun.*` fee-asset rows in Bloom enrollment (`FEE_BEARING_OPERATION_CLASSES`) | Bloom must enroll `pumpfun.{buy,sell,close_token_account,launch}` with `solana/native` so Broker accepts declared Solana fees | Pending in [Bloom PR 580](https://github.com/bloom-directory/bloom/pull/580) (builds on `crates/bloom/src/triad_enrollment.rs` from [Bloom PR 441](https://github.com/bloom-directory/bloom/pull/441)) |
 | reusable approval replacement and signing outcome handling | repeated trades and uncertain signing retries must recover correctly | [landed signing recovery](https://github.com/bloom-directory/bloom/pull/329) |
 | review transport to the ceremony | otherwise the owner sees declared totals but not the app's trade description | see "What the owner sees" |
 

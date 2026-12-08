@@ -435,20 +435,20 @@ const CANDLES: usize = 120;
 const TRADES: usize = 50;
 
 /// Price candles: SOL per whole token, with SOL volume.
-pub(crate) struct Candle {
-    pub time_ms: u64,
-    pub open: f64,
-    pub high: f64,
-    pub low: f64,
-    pub close: f64,
-    pub volume: f64,
+struct Candle {
+    time_ms: u64,
+    open: f64,
+    high: f64,
+    low: f64,
+    close: f64,
+    volume: f64,
 }
 
-pub(crate) struct Chart {
-    pub interval: &'static str,
+struct Chart {
+    interval: &'static str,
     /// Whole tokens in supply, to turn a price into a market cap.
-    pub supply: f64,
-    pub candles: Vec<Candle>,
+    supply: f64,
+    candles: Vec<Candle>,
 }
 
 /// The candle interval that fits a coin's age into one chart.
@@ -463,10 +463,7 @@ fn interval_for(age_ms: u64) -> &'static str {
 
 fn chart(m: &str) -> Result<Chart, DispatchResponse> {
     pk(m).map_err(|_| bad("invalid mint"))?;
-    chart_from(m, &fetch("GET", format!("{COINS}/{m}"), vec![])?)
-}
-/// Candles for a coin whose Pump record is already in hand.
-pub(crate) fn chart_from(m: &str, coin: &Value) -> Result<Chart, DispatchResponse> {
+    let coin = fetch("GET", format!("{COINS}/{m}"), vec![])?;
     let created = coin
         .get("created_timestamp")
         .and_then(Value::as_u64)
@@ -553,7 +550,7 @@ pub fn trades(m: &str) -> DispatchResponse {
         Err(e) => e,
     }
 }
-pub(crate) fn trades_value(m: &str) -> Result<Value, DispatchResponse> {
+fn trades_value(m: &str) -> Result<Value, DispatchResponse> {
     pk(m).map_err(|_| bad("invalid mint"))?;
     let v = fetch(
         "GET",
