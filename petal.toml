@@ -59,7 +59,6 @@ paths = ["/api/v1/transactions"]
 
 [sign]
 allowed_intents = ["pumpfun.buy", "pumpfun.sell", "pumpfun.close_token_account", "pumpfun.launch"]
-fee_asset = { chain = "solana", asset = "native" }
 
 [store]
 namespaces = ["state"]

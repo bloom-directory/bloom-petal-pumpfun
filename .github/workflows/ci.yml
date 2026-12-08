@@ -39,15 +39,13 @@ jobs:
         run: |
           scripts/build.sh
           petal check --root .
-      # This package declares [sign].fee_asset, which Bloom only accepts since
-      # bloom#276 (`pumpfun-fee-classes`), and uses explicit [wallet]/[index]
-      # routes (bloom#328). Pin #276's head, which includes current master,
-      # until it lands; keep this rev and scripts/check-bloom-contract.sh equal.
+      # Bloom master with explicit [wallet]/[index] Petal routes.
+      # Keep this rev and scripts/check-bloom-contract.sh equal.
       - name: Checkout Bloom CLI
         uses: actions/checkout@v6
         with:
           repository: bloom-directory/bloom
-          ref: d033f2b17cbe21ff8e38716fcaecbe7540ce52c1
+          ref: f1cbd8fdf270d43a2249483c46e06501c4785b56
           path: bloom
           persist-credentials: false
       - name: Installed package selects only the Bloom account a route names

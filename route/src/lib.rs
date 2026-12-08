@@ -109,7 +109,6 @@ mod fake_host;
 pub mod insight;
 mod launch;
 mod txedit;
-pub mod view;
 
 /// This crate's only boundary to the Bloom host.
 ///

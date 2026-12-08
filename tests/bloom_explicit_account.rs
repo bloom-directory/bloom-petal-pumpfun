@@ -170,7 +170,7 @@ async fn trades_run_only_under_the_wallet_and_account_bloom_selected() {
         "buy.json",
         "sell.json",
         "launch.json",
-        "holdings.html",
+        "holdings.json",
         "preflight.json",
         "operations",
     ] {

@@ -446,19 +446,18 @@ pub(crate) struct Candle {
 
 pub(crate) struct Chart {
     pub interval: &'static str,
-    pub interval_ms: u64,
     /// Whole tokens in supply, to turn a price into a market cap.
     pub supply: f64,
     pub candles: Vec<Candle>,
 }
 
 /// The candle interval that fits a coin's age into one chart.
-fn interval_for(age_ms: u64) -> (&'static str, u64) {
+fn interval_for(age_ms: u64) -> &'static str {
     match age_ms / 60_000 {
-        0..2 => ("1s", 1_000),
-        2..120 => ("1m", 60_000),
-        120..600 => ("5m", 300_000),
-        _ => ("1h", 3_600_000),
+        0..2 => "1s",
+        2..120 => "1m",
+        120..600 => "5m",
+        _ => "1h",
     }
 }
 
@@ -472,7 +471,7 @@ pub(crate) fn chart_from(m: &str, coin: &Value) -> Result<Chart, DispatchRespons
         .get("created_timestamp")
         .and_then(Value::as_u64)
         .unwrap_or(0);
-    let (interval, interval_ms) = interval_for(host::now_ms().saturating_sub(created));
+    let interval = interval_for(host::now_ms().saturating_sub(created));
     let decimals = coin
         .get("base_decimals")
         .and_then(Value::as_u64)
@@ -517,7 +516,6 @@ pub(crate) fn chart_from(m: &str, coin: &Value) -> Result<Chart, DispatchRespons
     candles.dedup_by_key(|c| c.time_ms);
     Ok(Chart {
         interval,
-        interval_ms,
         supply,
         candles,
     })
