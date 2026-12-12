@@ -8,7 +8,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Bloom master with explicit [wallet]/[index] Petal routes.
 # Keep this rev equal to .github/workflows/ci.yml.
-BLOOM_CONTRACT_REV="f1cbd8fdf270d43a2249483c46e06501c4785b56"
+BLOOM_CONTRACT_REV="08d389046e7f491a688888959c1c80726c089ed2"
 BLOOM_ROOT="${BLOOM_ROOT:?set BLOOM_ROOT to a checkout of bloom-directory/bloom at $BLOOM_CONTRACT_REV}"
 
 actual_rev="$(git -C "$BLOOM_ROOT" rev-parse HEAD)"
