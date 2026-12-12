@@ -109,7 +109,6 @@ mod fake_host;
 pub mod insight;
 mod launch;
 mod txedit;
-pub mod view;
 
 /// This crate's only boundary to the Bloom host.
 ///
@@ -2246,7 +2245,7 @@ pub fn coins(listing: Listing) -> DispatchResponse {
         Err(e) => e,
     }
 }
-pub(crate) fn listing_value(listing: Listing) -> Result<Value, DispatchResponse> {
+fn listing_value(listing: Listing) -> Result<Value, DispatchResponse> {
     let (url, description) = match listing {
         Listing::Latest => (
             format!(
@@ -2352,12 +2351,11 @@ const YOUNG_COIN_MINUTES: u64 = 60;
 /// name the plain risks. The creator's free text is not passed through.
 pub fn coin(m: &str) -> DispatchResponse {
     match coin_value(m) {
-        Ok((summary, _)) => petal::read_json_value(&summary),
+        Ok(summary) => petal::read_json_value(&summary),
         Err(e) => e,
     }
 }
-/// The summary, and Pump's own record it was built from.
-pub(crate) fn coin_value(m: &str) -> Result<(Value, Value), DispatchResponse> {
+fn coin_value(m: &str) -> Result<Value, DispatchResponse> {
     let mint = pk(m).map_err(|_| bad("invalid mint"))?;
     let v = fetch("GET", format!("{COINS}/{m}"), vec![])?;
     let market = markets(&[mint])?.pop().flatten();
@@ -2468,7 +2466,7 @@ pub(crate) fn coin_value(m: &str) -> Result<(Value, Value), DispatchResponse> {
         "image": image_link(m, 256),
         "note": "Price, progress, authorities and the creator's holding are read from the chain now; holders and the creator's other coins are Pump's figures; names and links are the creator's own. Any check listed in risk.unchecked could not be made.",
     });
-    Ok((summary, v))
+    Ok(summary)
 }
 
 fn stored_children(prefix: &str, suffix: Option<&str>) -> Result<Vec<String>, DispatchResponse> {
@@ -2961,7 +2959,7 @@ pub fn holdings(c: &Ctx, w: String) -> DispatchResponse {
         Err(e) => e,
     }
 }
-pub(crate) fn holdings_value(c: &Ctx, w: String) -> Result<Value, DispatchResponse> {
+fn holdings_value(c: &Ctx, w: String) -> Result<Value, DispatchResponse> {
     let owner = TradeOwner::scope(c, &w)?;
     let address = owner.address()?;
     let mut tokens = Vec::new();

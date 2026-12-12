@@ -52,27 +52,13 @@ bonding curve's or the pool's reserves on chain and refuses a floor below that
 price less 2% for Pump's fees (measured at 1.25% on the curve and 0.85% on
 PumpSwap) and the requested slippage.
 
-## Reading it
-
-Every data file has a JSON form for agents, and the files people read have two
-more:
-
-- **In a terminal**, `.md` files are laid out to read raw: padded tables, a
-  block chart of the market cap, a checklist of risks, the latest trades, and
-  the command that trades the coin. `bloom vfs cat /petals/pumpfun/coins/live.md`.
-- **In a browser**, `.html` pages open from the mounted folder and link to one
-  another: `index.html` (the newest coins) → a coin's page → back. They follow
-  the system's light or dark theme, work at phone width, and are
-  self-contained: each carries a Content-Security-Policy that allows no network
-  access except coin thumbnails from Pump's image service, requested by mint.
-  The creator's own image link is never loaded.
+## Routes
 
 ```text
-index.html                                      newest coins, for a browser
-coins/{latest,live}.{md,html,json}              25 coins each
-coins/<mint>.{md,html,json}                     price, chart, risks, trades
-market/<mint>/{candles,trades}.json             the chart and trades as data
-trade/<wallet>/<index>/holdings.{md,html,json}  what the account holds, and its worth
+coins/{latest,live}.json                        25 coins each
+coins/<mint>.json                               price, risks, metadata
+market/<mint>/{candles,trades}.json             price candles and recent trades
+trade/<wallet>/<index>/holdings.json            what the account holds, and its worth
 trade/<wallet>/<index>/{buy,sell,launch,close_token_account}.json
 trade/<wallet>/<index>/preflight.json
 trade/<wallet>/<index>/operations/<operationId>.json
@@ -105,9 +91,7 @@ rugged within 20 seconds of launch, both called it clean.
 second each for a coin under two minutes old, one minute each for a coin under
 two hours old, five minutes under ten hours, and an hour after that.
 `trades.json` lists the latest 50 trades, with the wallet, side, SOL, tokens,
-venue and transaction, and tallies buying against selling. Both come from Pump's
-trade index at `swap-api.pump.fun`; a coin's `.md` and `.html` pages draw the
-candles as its market cap, on a log scale once the range passes twentyfold.
+venue and transaction, and tallies buying against selling. Both come from Pump's trade index at `swap-api.pump.fun`.
 
 `coins/latest.json` lists the newest launches and `coins/live.json` the coins whose
 creator is streaming, up to 25 each, without banned or NSFW coins. Names and
@@ -319,11 +303,10 @@ the selected account bound to the exact reviewed release before trading.
 ## Compatibility
 
 This package needs Bloom with explicit `[wallet]/[index]` Petal routes and
-per-account stores (bloom#328) and `[sign].fee_asset` (bloom#276) and, for the
-ceremony to show the decoded Solana message rather than an opaque digest, the
-raw-message transport described in `SETUP.md`. It does **not** need bounded session keys
-(bloom#302) or session-key Exact signing (bloom#304); those cover a delegation
-model this Petal no longer uses.
+per-account stores, `pumpfun.*` classes enrolled with `solana/native` in
+Bloom's `FEE_BEARING_OPERATION_CLASSES` table, and Broker's Solana message
+review. It does **not** need bounded session keys or session-key Exact signing;
+those cover a delegation model this Petal no longer uses.
 
 ### Upgrading from `trade/<wallet>/`
 
